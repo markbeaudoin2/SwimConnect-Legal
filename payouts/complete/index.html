@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Payout setup · SwimConnect</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0E6C77" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal-600: #0E6C77; --teal-700: #0A5761; --teal-50: #EFF7F7;
+      --slate-900: #0F172A; --slate-500: #64748B; --slate-200: #E2E8F0;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--slate-900);
+      background: linear-gradient(160deg, var(--teal-50) 0%, #FFFFFF 55%);
+      min-height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 100%; max-width: 420px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 40px 28px 32px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(12, 56, 62, 0.10);
+    }
+    .mark {
+      width: 72px; height: 72px; margin: 0 auto 24px;
+      border-radius: 20px; background: var(--teal-600);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mark svg { width: 38px; height: 38px; }
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 10px; }
+    p { font-size: 15px; line-height: 1.55; color: var(--slate-500); margin-bottom: 8px; }
+    .btn {
+      display: inline-block; width: 100%;
+      margin-top: 24px; padding: 15px 20px;
+      background: var(--teal-600); color: var(--white);
+      font-size: 16px; font-weight: 600; text-decoration: none;
+      border-radius: 10px; border: none; cursor: pointer;
+      transition: background 150ms ease;
+    }
+    .btn:active { background: var(--teal-700); }
+    .hint { font-size: 13px; color: var(--slate-500); margin-top: 16px; }
+    .wordmark { margin-top: 28px; font-size: 13px; font-weight: 600; color: var(--teal-700); letter-spacing: 0.2px; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="mark" aria-hidden="true">
+      <!-- Lucide "waves", matching the app icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 1.3 0 1.9-.5 2.5-1" />
+        <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 1.3 0 1.9-.5 2.5-1" />
+        <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 1.3 0 1.9-.5 2.5-1" />
+      </svg>
+    </div>
+
+    <h1>You're all set</h1>
+    <p>Thanks for finishing your payout setup. SwimConnect confirms the details
+       with Stripe and updates your status in the app.</p>
+    <p>You can close this tab and head back to SwimConnect.</p>
+
+    <a class="btn" href="swimconnect://stripe-connect">Return to SwimConnect</a>
+    <p class="hint">If the button doesn't open the app, switch to it manually —
+       your payout status will refresh automatically.</p>
+
+    <div class="wordmark">SwimConnect</div>
+  </main>
+
+  <script>
+    // Stripe returns the instructor here whether they finished or backed out;
+    // the app re-checks the real account status on return, so this page never
+    // asserts completion as fact. Try to bounce straight back into the app.
+    setTimeout(function () {
+      try { window.location.href = 'swimconnect://stripe-connect'; } catch (e) {}
+    }, 400);
+  </script>
+</body>
+</html>
